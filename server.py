@@ -40,8 +40,9 @@ GAME = 6
 SINGLES_URL = f"https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_{GAME}.json"
 NONSINGLES_URL = f"https://downloads.s3.cardmarket.com/productCatalog/productList/products_nonsingles_{GAME}.json"
 GUIDE_URL = f"https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_{GAME}.json"
-CACHE_DIR = Path(os.environ.get("PRICE_CACHE_DIR", Path.home() / ".cache" / "pokemon-card-prices"))
-MAX_AGE = int(os.environ.get("CACHE_TTL_SECONDS", "72000"))
+# `or` so a blank line copied from .env.example still means "use the default".
+CACHE_DIR = Path(os.environ.get("PRICE_CACHE_DIR") or Path.home() / ".cache" / "pokemon-card-prices")
+MAX_AGE = int(os.environ.get("CACHE_TTL_SECONDS") or "72000")
 
 POKETRACE_BASE = "https://api.poketrace.com/v2"
 CARDMARKET_API_BASE = "https://cardmarketapi.com/api/v1"
